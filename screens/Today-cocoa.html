@@ -1,0 +1,355 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sokkai · Today · daily log · Cocoa</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap">
+<style>
+body{margin:0;overflow:hidden}
+sc-if,sc-for{display:contents}
+.ph{width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;background:#F6F3EC;color:#17231F;font-family:'Jost',sans-serif;font-size:15px;line-height:1.38;display:flex;flex-direction:column;padding:26px 22px 0;-webkit-font-smoothing:antialiased}
+.ph *{box-sizing:border-box}
+.ph.dk{background:#43281C;color:#F6F3EC}
+:where(.ph) button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;border:0;padding:0;background:none;text-align:inherit}
+.dp{font-family:'Jost',sans-serif;font-weight:400;letter-spacing:-.02em;line-height:1.08;margin:0}
+.eb{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#6B736D}
+.dk .eb,.gc .eb{color:#CDB8AB}
+.mu{color:#6B736D}
+.row{display:flex;align-items:center;gap:12px}
+.col{display:flex;flex-direction:column}
+.f1{flex:1;min-width:0}
+.ib{width:42px;height:42px;border-radius:50%;border:1px solid #DDD8CB;display:flex;align-items:center;justify-content:center;flex:none;background:#FCFAF5}
+.dk .ib{border-color:rgba(246,243,236,.25);background:transparent}
+.cd{background:#FCFAF5;border:1px solid #DDD8CB;border-radius:22px;padding:16px}
+.gc{background:#43281C;color:#F6F3EC;border-radius:26px;padding:20px;position:relative;overflow:hidden}
+.tc{background:#F2EAE4;border-radius:22px;padding:16px}
+.hr{height:1px;background:#DDD8CB;flex:none}
+.ph .bt{height:56px;border-radius:28px;background:#43281C;color:#F6F3EC;font-weight:600;font-size:15.5px;display:flex;align-items:center;justify-content:center;gap:10px;flex:none;transition:transform .15s,background .25s}
+.ph .bt:active{transform:scale(.98)}
+.ph .bt.lt{background:#F6F3EC;color:#43281C}
+.ph .bt.ol{background:transparent;color:#17231F;border:1px solid #17231F}
+.dk .bt.ol{color:#F6F3EC;border-color:rgba(246,243,236,.5)}
+.ph .ch{height:40px;padding:0 16px;border-radius:20px;border:1px solid #DDD8CB;background:#FCFAF5;display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:500;flex:none;transition:background .25s,color .25s,border-color .25s}
+.ph .ch.on{background:#43281C;border-color:#43281C;color:#F6F3EC}
+.tg{height:24px;padding:0 10px;border-radius:12px;background:#F2EAE4;color:#543425;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px;flex:none}
+.gc .tg{background:rgba(246,243,236,.14);color:#F6F3EC}
+.dock{position:absolute;left:18px;right:18px;bottom:20px;height:66px;border-radius:33px;background:#FCFAF5;border:1px solid #DDD8CB;display:flex;align-items:center;justify-content:space-around;padding:0 8px;box-shadow:0 22px 34px -26px rgba(67,40,28,.55);z-index:5}
+.dock span{width:54px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:500;color:#8C938D}
+.dock span.on{color:#43281C;font-weight:600}
+.dock .kai{width:52px;height:52px;border-radius:50%;background:#43281C;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 10px 18px -10px #43281C}
+.fld{height:58px;border-radius:18px;border:1px solid #DDD8CB;background:#FCFAF5;display:flex;align-items:center;gap:12px;padding:0 16px;color:#6B736D}
+.fld .col span:first-child{font-size:11px}
+.fld .col span:last-child{color:#17231F;font-weight:500;font-size:14.5px}
+.blm{perspective:800px;position:relative;flex:none}
+.blm .in{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(16deg) rotateY(-10deg);animation:sway 9s ease-in-out infinite alternate}
+.blm.flat .in{transform:none;animation:none}
+@keyframes sway{from{transform:rotateX(20deg) rotateY(-16deg)}to{transform:rotateX(8deg) rotateY(14deg)}}
+.bl{position:absolute;inset:0;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.bl svg{display:block;width:100%;height:100%;overflow:visible}
+.br{animation:br 5s ease-in-out infinite}
+@keyframes br{50%{transform:scale(1.045)}}
+.up{animation:up .9s cubic-bezier(.2,.8,.2,1) backwards}
+.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}.d4{animation-delay:.42s}.d5{animation-delay:.54s}.d6{animation-delay:.66s}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.fd{animation:fd 1.2s ease backwards}
+@keyframes fd{from{opacity:0}}
+.ls{animation:ls 1.6s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes ls{from{letter-spacing:.6em;opacity:0}}
+.dr{stroke-dasharray:1400;animation:dr 2.4s ease-out backwards}
+@keyframes dr{from{stroke-dashoffset:1400}}
+.spin{animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.flt{animation:flt 6s ease-in-out infinite alternate}
+@keyframes flt{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
+.frm{overflow:hidden;position:relative}
+.frm > .strip{display:flex;height:100%;animation:frm var(--fd,2.4s) steps(var(--fn,8)) infinite}
+.frm > .strip > *{flex:none}
+@keyframes frm{to{transform:translateX(-100%)}}
+.sw{width:50px;height:28px;border-radius:14px 5px 14px 5px;border:1.5px solid #CDB8AB;background:transparent;position:relative;flex:none;transition:background .35s,border-color .35s,border-radius .45s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:19px;height:19px;border-radius:10px 3px 10px 3px;background:#CDB8AB;transition:transform .5s cubic-bezier(.3,1.5,.5,1),background .35s,border-radius .45s}
+.sw::before{content:"";position:absolute;right:8px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#CDB8AB;transition:opacity .3s,transform .4s}
+.sw.on{background:#43281C;border-color:#43281C;border-radius:5px 14px 5px 14px}
+.sw.on::after{transform:translateX(22px) rotate(180deg);background:#F6F3EC;border-radius:3px 10px 3px 10px}
+.sw.on::before{opacity:0;transform:scale(0)}
+.wv{animation:wv 5s linear infinite}
+@keyframes wv{to{transform:translateX(-50%)}}
+.pl{animation:pl 2.4s ease-out infinite}
+@keyframes pl{from{transform:scale(1);opacity:.5}to{transform:scale(1.9);opacity:0}}
+.ty i{width:6px;height:6px;border-radius:50%;background:#97735F;display:inline-block;animation:ty 1.2s ease-in-out infinite}
+.ty i:nth-child(2){animation-delay:.15s}.ty i:nth-child(3){animation-delay:.3s}
+@keyframes ty{0%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-4px);opacity:1}}
+
+.gl{position:absolute;inset:-12%;border-radius:50%;animation:gl 5.5s ease-in-out infinite}
+@keyframes gl{0%,100%{transform:scale(.82);opacity:.55}50%{transform:scale(1.12);opacity:1}}
+.l2 svg{animation:unf 1.5s cubic-bezier(.2,.8,.2,1) backwards,lvA 8s ease-in-out 1.5s infinite}
+.l1 svg{animation:unf 1.8s cubic-bezier(.2,.8,.2,1) .28s backwards,lvB 10s ease-in-out 2.08s infinite}
+.l0 svg{animation:unf 2.1s cubic-bezier(.2,.8,.2,1) .56s backwards,lvA 13s ease-in-out 2.66s infinite}
+@keyframes unf{from{transform:scale(.12) rotate(-80deg);opacity:0}}
+@keyframes lvA{0%,100%{transform:rotate(0) scale(1)}35%{transform:rotate(6deg) scale(1.04)}70%{transform:rotate(-4deg) scale(1.012)}}
+@keyframes lvB{0%,100%{transform:rotate(0) scale(1)}35%{transform:rotate(-6deg) scale(1.035)}70%{transform:rotate(4deg) scale(1.01)}}
+.pt{animation:pt 4.8s ease-in-out infinite;animation-delay:calc(var(--i) * .2s + 2.4s)}
+@keyframes pt{0%,100%{transform:scale(1)}50%{transform:scale(1.075)}}
+.cr{animation:cr 3.6s ease-out 2s infinite;opacity:0}.cr.c2{animation-delay:3.8s}
+@keyframes cr{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.2);opacity:0}}
+.stm{animation:spin 26s linear infinite}
+.gy{animation:gy 7s ease-in-out infinite}
+@keyframes gy{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(45deg) scale(1.08)}}
+.gy .pt{animation:none}
+.blm.flat svg,.blm.flat .pt,.blm.flat .cr,.blm.flat .stm{animation:none}
+
+.ia{fill:currentColor;fill-opacity:.2}
+.sk path,.sk circle,.sk rect{stroke-dasharray:90;animation:skDraw 1.5s ease-in-out backwards}
+.sk > :nth-child(2),.sk > :nth-child(2) path{animation-delay:.16s}
+.sk > :nth-child(3),.sk > :nth-child(3) path{animation-delay:.32s}
+.sk > :nth-child(4),.sk > :nth-child(4) path{animation-delay:.48s}
+@keyframes skDraw{0%{stroke-dashoffset:90;fill-opacity:0}75%{stroke-dashoffset:0}}
+@keyframes skDrawS{0%{stroke-dashoffset:90;fill-opacity:0}75%{stroke-dashoffset:0}}
+.ion .sk path,.ion .sk circle,.ion .sk rect{animation:skDraw 1.5s ease-in-out backwards,skDrawS 1.1s ease-in-out}
+.sk .m-pulse{transform-box:fill-box;transform-origin:center}
+@keyframes mSway{0%,100%{transform:rotate(0)}30%{transform:rotate(15deg)}65%{transform:rotate(-9deg)}}
+@keyframes mSwayS{0%,100%{transform:rotate(0)}30%{transform:rotate(15deg)}65%{transform:rotate(-9deg)}}
+.sk .m-sway{animation:skDraw 1.5s ease-in-out backwards,mSway 1.5s ease-in-out 2}
+.ion .sk .m-sway{animation:skDraw 1.5s ease-in-out backwards,mSway 1.5s ease-in-out 2,skDrawS 1.1s ease-in-out,mSwayS 1.5s ease-in-out 2}
+@keyframes mPulse{0%,100%{transform:scale(1)}40%{transform:scale(1.4)}70%{transform:scale(.88)}}
+@keyframes mPulseS{0%,100%{transform:scale(1)}40%{transform:scale(1.4)}70%{transform:scale(.88)}}
+.sk .m-pulse{animation:skDraw 1.5s ease-in-out backwards,mPulse 1.2s ease-in-out 2}
+.ion .sk .m-pulse{animation:skDraw 1.5s ease-in-out backwards,mPulse 1.2s ease-in-out 2,skDrawS 1.1s ease-in-out,mPulseS 1.2s ease-in-out 2}
+@keyframes mRise{0%,100%{transform:translateY(0)}40%{transform:translateY(-2.6px)}72%{transform:translateY(.8px)}}
+@keyframes mRiseS{0%,100%{transform:translateY(0)}40%{transform:translateY(-2.6px)}72%{transform:translateY(.8px)}}
+.sk .m-rise{animation:skDraw 1.5s ease-in-out backwards,mRise 1.3s ease-in-out 2}
+.ion .sk .m-rise{animation:skDraw 1.5s ease-in-out backwards,mRise 1.3s ease-in-out 2,skDrawS 1.1s ease-in-out,mRiseS 1.3s ease-in-out 2}
+@keyframes mSwing{0%,100%{transform:rotate(0)}25%{transform:rotate(-15deg)}60%{transform:rotate(13deg)}82%{transform:rotate(-5deg)}}
+@keyframes mSwingS{0%,100%{transform:rotate(0)}25%{transform:rotate(-15deg)}60%{transform:rotate(13deg)}82%{transform:rotate(-5deg)}}
+.sk .m-swing{animation:skDraw 1.5s ease-in-out backwards,mSwing 1.4s ease-in-out 2}
+.ion .sk .m-swing{animation:skDraw 1.5s ease-in-out backwards,mSwing 1.4s ease-in-out 2,skDrawS 1.1s ease-in-out,mSwingS 1.4s ease-in-out 2}
+@keyframes mGrow{0%{transform:scaleY(.3)}60%{transform:scaleY(1.1)}100%{transform:scaleY(1)}}
+@keyframes mGrowS{0%{transform:scaleY(.3)}60%{transform:scaleY(1.1)}100%{transform:scaleY(1)}}
+.sk .m-grow{animation:skDraw 1.5s ease-in-out backwards,mGrow 1.3s ease-in-out 2}
+.ion .sk .m-grow{animation:skDraw 1.5s ease-in-out backwards,mGrow 1.3s ease-in-out 2,skDrawS 1.1s ease-in-out,mGrowS 1.3s ease-in-out 2}
+@keyframes mTurn{0%{transform:rotate(-180deg)}100%{transform:rotate(0)}}
+@keyframes mTurnS{0%{transform:rotate(-180deg)}100%{transform:rotate(0)}}
+.sk .m-turn{animation:skDraw 1.5s ease-in-out backwards,mTurn 1.6s ease-in-out 2}
+.ion .sk .m-turn{animation:skDraw 1.5s ease-in-out backwards,mTurn 1.6s ease-in-out 2,skDrawS 1.1s ease-in-out,mTurnS 1.6s ease-in-out 2}
+@keyframes mTick{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+@keyframes mTickS{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+.sk .m-tick{animation:skDraw 1.5s ease-in-out backwards,mTick 1.8s ease-in-out 2}
+.ion .sk .m-tick{animation:skDraw 1.5s ease-in-out backwards,mTick 1.8s ease-in-out 2,skDrawS 1.1s ease-in-out,mTickS 1.8s ease-in-out 2}
+.sk .m-draw{stroke-dasharray:60}
+
+.rdo{width:26px;height:26px;border-radius:50%;border:1.5px solid;display:flex;align-items:center;justify-content:center;flex:none;transition:border-color .3s,background .35s}
+.ms .gy,.rdo .gy{animation:none}
+.rdo>i{display:flex;transition:transform .55s cubic-bezier(.3,1.6,.5,1)}
+.cbx{width:26px;height:26px;border-radius:13px 4px 13px 4px;border:1.5px solid;display:flex;align-items:center;justify-content:center;flex:none;transition:background .3s,border-color .3s}
+.tk{transform-origin:50% 100%;animation:tk 2.6s ease-in-out infinite}
+@keyframes tk{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.28)}}
+.dropb{width:54px;height:54px;border-radius:0 50% 50% 50%;transform:rotate(45deg);overflow:hidden;position:relative;border:1.5px solid;flex:none}
+.dropb>i{position:absolute;inset:-22%;transform:rotate(-45deg);display:block}
+.liq{position:absolute;left:0;right:0;bottom:0;transition:height .8s cubic-bezier(.3,1.2,.4,1)}
+.liq svg{position:absolute;left:0;top:-7px;width:200%;height:8px;animation:wv 2.2s linear infinite}
+.liq svg.b{opacity:.4;animation-duration:3.4s;top:-9px}
+
+.cIn2{animation:up .4s cubic-bezier(.2,.8,.2,1) backwards}
+.caret{display:inline-block;width:1.5px;height:16px;background:#43281C;margin-left:2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.scIn{animation:scIn 1.6s cubic-bezier(.3,.9,.3,1) .8s backwards}
+@keyframes scIn{from{stroke-dasharray:0 195}}
+.pIn{animation:pIn 1.1s cubic-bezier(.2,.9,.3,1.2) backwards}
+@keyframes pIn{from{transform:scale(.15);opacity:0}}
+.fIn{animation:fIn 1.6s cubic-bezier(.3,.9,.3,1) .5s backwards}
+@keyframes fIn{from{transform:translateY(100px)}}
+.pwv{animation:pwv 2.4s linear infinite}
+@keyframes pwv{to{transform:translateX(20px)}}
+.arcIn{animation:arcIn 1.8s cubic-bezier(.4,0,.2,1) .2s backwards}
+@keyframes arcIn{from{stroke-dashoffset:266}}
+.mk{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;display:flex;align-items:center;justify-content:center;animation:mkIn .6s cubic-bezier(.3,1.6,.5,1) backwards}
+@keyframes mkIn{from{transform:scale(0)}}
+.mk i{display:block;width:10px;height:10px;border:1.5px solid #F6F3EC;box-sizing:content-box;transition:background .3s,transform .3s}
+.mk.m i{border-radius:50%}
+.mk.v i{border-radius:2px;transform:rotate(45deg) scale(.85)}
+.mk.n i{border-radius:50% 0 50% 50%;transform:rotate(-45deg)}
+.shp{display:inline-block;width:8px;height:8px;flex:none}
+.shp.m{border-radius:50%}.shp.v{border-radius:1.5px;transform:rotate(45deg) scale(.85)}.shp.n{border-radius:50% 0 50% 50%;transform:rotate(-45deg)}
+.sun{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px}
+.ent{animation:up .5s cubic-bezier(.2,.8,.2,1) backwards}
+
+.drw{stroke-dasharray:900;animation:drw 2s cubic-bezier(.4,0,.2,1) .3s backwards}
+@keyframes drw{from{stroke-dashoffset:900}}
+.barIn{transform-origin:50% 100%;animation:barIn .8s cubic-bezier(.3,1.4,.5,1) backwards}
+@keyframes barIn{from{transform:scaleY(0)}}
+.mkIn2{animation:mkIn2 .55s cubic-bezier(.3,1.6,.5,1) backwards}
+@keyframes mkIn2{from{transform:scale(0) rotate(-30deg)}}
+.tipIn{animation:tipIn .35s cubic-bezier(.3,1.4,.5,1)}
+@keyframes tipIn{from{opacity:0;transform:translateY(6px) scale(.9)}}
+.cSun .rays{transform-origin:20px 20px;animation:spin 14s linear infinite}
+.cSun .face{animation:cBob 3s ease-in-out infinite}
+.kb{transform-origin:20px 9px;animation:kbSwing 2.4s cubic-bezier(.45,0,.55,1) infinite}
+.kbArc path{animation:kbArc 2.4s ease-in-out infinite}.kbArc path:last-child{animation-delay:1.2s}
+@keyframes kbSwing{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+@keyframes kbArc{0%,100%{opacity:0}20%,35%{opacity:.9}}
+.cBowl .st{animation:cSteam 2.6s ease-in-out infinite}
+.cBowl .st.b{animation-delay:.9s}
+.cBowl .lf{transform-origin:24px 17px;animation:mSway 3s ease-in-out infinite}
+@keyframes cBob{50%{transform:translateY(-1.2px)}}
+@keyframes cHop{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-3px) rotate(-8deg)}55%{transform:translateY(0) rotate(0)}}
+@keyframes cZip{0%,100%{opacity:0;transform:translateX(3px)}40%{opacity:1;transform:translateX(0)}}
+@keyframes cSteam{0%{opacity:0;transform:translateY(3px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-5px)}}
+@keyframes mSway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(10deg)}}
+</style>
+
+<script>
+window.ScreenLogic = class ScreenLogic { constructor(){ this.state = {}; } setState(o){ this.state = Object.assign({}, this.state, o); __render(); } };
+let __c, __tpl, __root;
+function get(scope, path){ let v = scope; for (const k of path.trim().split('.')) { if (v == null) return undefined; v = v[k]; } return v; }
+function sub(str, scope){ return str.replace(/\{\{([^}]+)\}\}/g, (m, p) => { const v = get(scope, p); return v == null ? '' : v; }); }
+function build(node, scope, out){
+  if (node.nodeType === 3) { out.appendChild(document.createTextNode(sub(node.nodeValue, scope))); return; }
+  if (node.nodeType !== 1) return;
+  const tag = node.tagName.toLowerCase();
+  if (tag === 'sc-if') { const m = /\{\{([^}]+)\}\}/.exec(node.getAttribute('value') || ''); if (m && get(scope, m[1])) node.childNodes.forEach(c => build(c, scope, out)); return; }
+  if (tag === 'sc-for') { const m = /\{\{([^}]+)\}\}/.exec(node.getAttribute('list') || ''); const list = (m && get(scope, m[1])) || []; const as = node.getAttribute('as'); list.forEach(it => { const s2 = Object.assign({}, scope); s2[as] = it; node.childNodes.forEach(c => build(c, s2, out)); }); return; }
+  const el = node.cloneNode(false);
+  for (const a of Array.from(node.attributes)) {
+    if (a.name === 'onclick') { const m = /\{\{([^}]+)\}\}/.exec(a.value); el.removeAttribute('onclick'); el.setAttribute('data-click','1'); if (m) { const f = get(scope, m[1]); if (typeof f === 'function') el.addEventListener('click', f); } }
+    else if (a.value.indexOf('{{') >= 0) el.setAttribute(a.name, sub(a.value, scope));
+  }
+  node.childNodes.forEach(c => build(c, scope, el));
+  out.appendChild(el);
+}
+function __render(){ const v = __c.renderVals(); __root.innerHTML = ''; __tpl.content.childNodes.forEach(n => build(n, v, __root)); }
+window.addEventListener('DOMContentLoaded', () => {
+  __tpl = document.getElementById('tpl'); __root = document.getElementById('root');
+  __c = new Component(); const q = new URLSearchParams(location.search).get('s'); if (q) __c.state = JSON.parse(q);
+  if (__c.componentDidMount) __c.componentDidMount();
+  __render();
+});
+</script>
+<script>
+class Component extends ScreenLogic {
+renderVals() {
+const s = Object.assign({ sel: 'mood', mq: -1, mv: {}, nu: {} }, this.state || {});
+const set = (o) => this.setState(o);
+const NOW = '14:20';
+const base = {
+ mood: [{ t: '08:10', h: 8.17, txt: 'Feeling good', sub: 'Calm · slept well' }, { t: '12:40', h: 12.67, txt: 'A little tired', sub: 'After-lunch dip' }],
+ move: [{ t: '07:30', h: 7.5, txt: 'Morning walk', sub: '15 min · 1,900 steps', min: 15 }],
+ nour: [{ t: '08:20', h: 8.33, txt: 'Overnight oats', sub: 'Breakfast · berries and seeds' }, { t: '13:05', h: 13.08, txt: 'Salmon bowl', sub: 'Lunch · greens and citrus' }]
+};
+const MQ = [['Low', 'Running low', 'Kai will keep tonight gentle'], ['Flat', 'A little flat', 'Logged with your energy'], ['Okay', 'Doing okay', 'Steady afternoon'], ['Good', 'Feeling good', 'Energy is rising'], ['Radiant', 'Radiant', 'Peak days are close']];
+const MV = [['Strength flow', '25 min · suggested for day 12', 25], ['Walk', '15 min · outdoors', 15], ['Stretch', '10 min · hips and back', 10]];
+const NU = [['Snack', 'Yogurt, seeds and berries'], ['Dinner', 'Lentil and spinach stew'], ['Herbal tea', 'Ginger and lemon']];
+const now = (i) => ({ t: NOW, h: 14.333 + i * 0.22, isNew: true });
+const E = { mood: base.mood.slice(), move: base.move.slice(), nour: base.nour.slice() };
+if (s.mq >= 0) E.mood.push(Object.assign(now(0), { txt: MQ[s.mq][1], sub: MQ[s.mq][2] }));
+let k = 0; MV.forEach((m, i) => { if (s.mv[i]) { E.move.push(Object.assign(now(k++), { txt: m[0], sub: m[1].replace(' · suggested for day 12', ''), min: m[2] })); } });
+k = 0; NU.forEach((m, i) => { if (s.nu[i]) { E.nour.push(Object.assign(now(k++), { txt: m[0], sub: m[1] })); } });
+const SEC = { mood: 'Mood', move: 'Move', nour: 'Nourish' };
+const ACT = { mood: [['Full check-in', '#screen=Checkin'], ['Talk to Kai', '#screen=Kai'], 'Custom mood'], move: [['Open Move', '#screen=Move'], ['Program', '#screen=Program'], 'Custom'], nour: [['Open Nourish', '#screen=Nourish'], ['Ask Kai', '#screen=Kai'], 'Add meal'] };
+const CU = { mood: ['Restless but hopeful', 'Restless but hopeful', 'Custom mood'], move: ['Swim · 30 min', 'Swim', '30 min · custom', 30], nour: ['Greek salad · dinner', 'Greek salad', 'Dinner · custom'] };
+const rm = Object.assign({ 0: 1, 1: 0, 2: 1 }, s.rm || {});
+const UP = [['17:30', 'Strength flow', 'Suggested · 25 min', 'move'], ['19:30', 'Dinner · lentil stew', 'Planned · iron and magnesium', 'nour'], ['21:00', 'Evening check-in', 'Closes your day', 'mood']];
+const upcoming = UP.map((u, i) => ({ t: u[0], txt: u[1], sub: u[2], isMood: u[3] === 'mood', isMove: u[3] === 'move', isNour: u[3] === 'nour', line: i === 2 ? 'transparent' : '#E9E4D8', cls: rm[i] ? 'ion' : '', bg: rm[i] ? '#43281C' : '#EDE9DE', fg: rm[i] ? '#F6F3EC' : '#6B736D', aria: (rm[i] ? 'Turn off reminder for ' : 'Remind me about ') + u[1], pick: () => { const o = Object.assign({}, rm); o[i] = o[i] ? 0 : 1; set({ rm: o }); } }));
+['mood', 'move', 'nour'].forEach((k) => { if ((s.cx || {})[k]) { const c = CU[k]; E[k].push({ t: NOW, h: 14.333 + 0.45, txt: c[1], sub: c[2], min: c[3], isNew: true }); } });
+const mins = E.move.reduce((a, e) => a + (e.min || 0), 0);
+const P = { mood: Math.min(1, E.mood.length / 3), move: Math.min(1, mins / 40), nour: Math.min(1, E.nour.length / 4) };
+const CNT = { mood: E.mood.length + ' of 3', move: mins + ' of 40 min', nour: E.nour.length + ' of 4' };
+const SH = { mood: 'm', move: 'v', nour: 'n' };
+const marks = [];
+['mood', 'move', 'nour'].forEach((key) => { E[key].forEach((e) => { const a = (e.h - 12) / 24 * Math.PI * 2; const on = key === s.sel; marks.push({ shape: SH[key], x: (118.0 + 99.46 * Math.sin(a)).toFixed(1), y: (118.0 - 99.46 * Math.cos(a)).toFixed(1), bg: on ? '#43281C' : '#CDB8AB' }); }); });
+const petal = (key) => { const on = key === s.sel; return { off: ((1 - P[key]) * 100).toFixed(1), sc: on ? 1.07 : 0.94, op: on ? 1 : 0.62, sw: on ? 1.8 : 1.1 }; };
+const ICON = { mood: 'ICOMOOD', move: 'ICOMOVE', nour: 'ICONOUR' };
+const NAME = { mood: 'Mood', move: 'Move', nour: 'Nourish' };
+const tabs = ['mood', 'move', 'nour'].map((key) => { const on = key === s.sel; return { pick2: 0, name: NAME[key], isMood: key === 'mood', isMove: key === 'move', isNour: key === 'nour', cls: on ? 'ion' : '', shape: SH[key], count: CNT[key], pctW: Math.round(P[key] * 100) + '%', bg: on ? '#43281C' : '#FCFAF5', fg: on ? '#F6F3EC' : '#17231F', bd: on ? '#43281C' : '#DDD8CB', track: on ? 'rgba(246,243,236,.25)' : '#E1DCCF', pick: () => set({ sel: key, fe: '' }) }; });
+const list = E[s.sel].slice().sort((a, b) => a.h - b.h).slice(-3).map((e, i, arr) => ({ t: e.t, txt: e.txt, sub: e.sub, isNew: !!e.isNew, tc: e.isNew ? '#17231F' : '#6B736D', dot: e.isNew ? '#43281C' : '#CDB8AB', line: i === arr.length - 1 ? 'transparent' : '#E1DCCF' }));
+const earlier = E[s.sel].length - list.length;
+
+let quick;
+if (s.sel === 'mood') quick = MQ.map((m, i) => ({ label: m[0], cls: 'ch' + (s.mq === i ? ' on' : ''), pick: () => set({ mq: s.mq === i ? -1 : i }) }));
+if (s.sel === 'move') quick = MV.map((m, i) => ({ label: (s.mv[i] ? '✓ ' : '+ ') + m[0].replace(' flow', '') + ' ' + m[2], cls: 'ch' + (s.mv[i] ? ' on' : ''), pick: () => { const o = Object.assign({}, s.mv); o[i] = !o[i]; set({ mv: o }); } }));
+if (s.sel === 'nour') quick = NU.map((m, i) => ({ label: (s.nu[i] ? '✓ ' : '+ ') + m[0], cls: 'ch' + (s.nu[i] ? ' on' : ''), pick: () => { const o = Object.assign({}, s.nu); o[i] = !o[i]; set({ nu: o }); } }));
+const HINT = {
+ mood: s.mq >= 0 ? 'Thanks. One more check-in tonight completes your day.' : 'A quick afternoon check-in helps Kai read your energy.',
+ move: mins >= 40 ? 'Goal reached. Your body has done enough today.' : 'Strength flow suits day 12. ' + (40 - mins) + ' min to your goal.',
+ nour: s.nu[1] ? 'Dinner logged. Iron and magnesium are covered.' : 'Dinner idea: lentil stew for iron and magnesium.'
+};
+const SUM = { mood: E.mood.length + ' check-ins today', move: mins + ' active minutes', nour: E.nour.length + ' logged today' };
+
+const X = (h) => ((h - 6) / 18 * 100).toFixed(2) + '%';
+const LV = { 'Feeling good': 3, 'A little tired': 1, 'Running low': 0, 'A little flat': 1, 'Doing okay': 2, 'Radiant': 4 };
+const mm = E.mood.slice().sort((a, b) => a.h - b.h).map((e) => ({ e: e, x: (e.h - 6) / 18 * 100, y: 52 - (LV[e.txt] == null ? 2 : LV[e.txt]) * 10 }));
+let mp = '', ma = '';
+if (mm.length) {
+ mp = 'M' + mm[0].x.toFixed(2) + ' ' + mm[0].y;
+ for (let i = 1; i < mm.length; i++) { const a = mm[i - 1], b = mm[i], cx = ((a.x + b.x) / 2).toFixed(2); mp += ' C' + cx + ' ' + a.y + ' ' + cx + ' ' + b.y + ' ' + b.x.toFixed(2) + ' ' + b.y; }
+ ma = mp + ' L' + mm[mm.length - 1].x.toFixed(2) + ' 62 L' + mm[0].x.toFixed(2) + ' 62Z';
+}
+const pts = [], bars = [];
+const focus = (key) => () => this.setState({ fe: s.fe === key ? '' : key, sel: key.split('-')[0] });
+mm.forEach((m, i) => { const k = 'mood-' + i; pts.push({ key: k, kind: 'mood', e: m.e, x: m.x.toFixed(2) + '%', y: m.y - 16, top: m.y }); });
+E.move.slice().sort((a, b) => a.h - b.h).forEach((e, i) => { const h = 12 + (e.min || 10) * 1.1; bars.push({ x: X(e.h), top: 122 - h, h: h, dl: (0.6 + i * 0.12).toFixed(2) }); pts.push({ key: 'move-' + i, kind: 'move', e: e, x: X(e.h), y: 122 - h - 34, top: 122 - h - 18 }); });
+E.nour.slice().sort((a, b) => a.h - b.h).forEach((e, i) => { pts.push({ key: 'nour-' + i, kind: 'nour', e: e, x: X(e.h), y: 140, top: 140 }); });
+const ptsOut = pts.map((p, i) => ({ x: p.x, y: p.y, aria: p.e.t + ' ' + p.e.txt, pick: focus(p.key), op: p.kind === s.sel ? 1 : 0.4, dl: (0.5 + i * 0.07).toFixed(2), isMood: p.kind === 'mood', isMove: p.kind === 'move', isNour: p.kind === 'nour', on: s.fe === p.key }));
+const fp = pts.find((p) => p.key === s.fe);
+const tip = fp ? { show: true, x: fp.x, y: fp.top - 54 < 0 ? fp.top + 14 : fp.top - 54, shift: parseFloat(fp.x) > 60 ? 140 : 10, t: fp.e.t, txt: fp.e.txt, sub: fp.e.sub } : { show: false };
+const lane = { mood: s.sel === 'mood' ? '#F2EAE4' : 'transparent', move: s.sel === 'move' ? '#F2EAE4' : 'transparent', nour: s.sel === 'nour' ? '#F2EAE4' : 'transparent' };
+const lc = { mood: s.sel === 'mood' ? '#66412F' : '#8C938D', move: s.sel === 'move' ? '#66412F' : '#8C938D', nour: s.sel === 'nour' ? '#66412F' : '#8C938D' };
+const op = { mood: s.sel === 'mood' ? 1 : 0.4, move: s.sel === 'move' ? 1 : 0.4, nour: 1 };
+const lastMood = mm.length ? (LV[mm[mm.length - 1].e.txt] == null ? 2 : LV[mm[mm.length - 1].e.txt]) : 2;
+const MOUTH = ['M16.5 24.5c2.2-1.6 4.8-1.6 7 0', 'M16.5 24h7', 'M16.5 23.4c2.2 1 4.8 1 7 0', 'M16 23c2.3 2.2 5.7 2.2 8 0', 'M15.6 22.6c2.4 3 6.4 3 8.8 0'];
+
+return { secName: SEC[s.sel], a0: { label: ACT[s.sel][0][0], href: ACT[s.sel][0][1] }, a1: { label: ACT[s.sel][1][0], href: ACT[s.sel][1][1] }, a2label: ACT[s.sel][2],
+ cuOpen: !!s.cu && !(s.cx || {})[s.sel], cuClosed: !(!!s.cu && !(s.cx || {})[s.sel]), cuText: CU[s.sel][0], cuBg: s.cu ? '#F2EAE4' : 'transparent', cuBd: '#43281C',
+ toggleCustom: () => set({ cu: !s.cu }), addCustom: () => { const x = Object.assign({}, s.cx || {}); x[s.sel] = 1; set({ cx: x, cu: false, fe: '' }); },
+ upcoming: upcoming, rmCount: [0, 1, 2].filter((i) => rm[i]).length,
+ pts: ptsOut, bars: bars, tip: tip, lane: lane, lc: lc, op: op, moodPath: mp, moodArea: ma, nowX: X(14.333), mouth: MOUTH[lastMood], chartHint: s.fe ? 'Tap again to close' : 'Tap any point', marks: marks, tabs: tabs, p0: petal('mood'), p1: petal('move'), p2: petal('nour'),
+ title: NAME[s.sel] + (earlier > 0 ? ' · ' + earlier + ' earlier' : ''), summary: SUM[s.sel], hint: HINT[s.sel], entries: list, shape: SH[s.sel], quick: quick,
+ link: { mood: '#screen=Checkin', move: '#screen=Move', nour: '#screen=Nourish' }[s.sel], linkText: { mood: 'Full check-in', move: 'Open Move', nour: 'Open Nourish' }[s.sel],
+ isMood: s.sel === 'mood', isMove: s.sel === 'move', isNour: s.sel === 'nour',
+ dialAria: 'Today so far: mood ' + CNT.mood + ' check-ins, move ' + CNT.move + ', nourish ' + CNT.nour + ' meals',
+ pickMood: () => set({ sel: 'mood', fe: '' }), pickMove: () => set({ sel: 'move', fe: '' }), pickNour: () => set({ sel: 'nour', fe: '' }) };
+}
+}
+; window.Component = Component;</script></head><body><template id="tpl">
+<div class="ph">
+<div class="row up"><div class="col f1"><span class="eb">Tuesday 15 December · Follicular</span><h1 class="dp" style="font-size: 27px; margin-top: 5px">Good afternoon, Amara</h1></div><button type="button" class="ib" aria-label="Notifications"><svg class="sk" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(12 4)"><path class="m-swing" d="M0 0C-3.500 0 -5 3 -5 6.500V11l-1.500 2h13L5 11V6.500C5 3 3.500 0 0 0Z"></path></g><circle class="ia" cx="12" cy="19.800" r="1.600"></circle></svg></button></div>
+
+<div class="cd up d1" style="margin-top: 12px; padding: 12px 14px 8px; flex: none">
+<div class="row"><span class="eb f1">Your day so far</span><span class="mu" style="font-size: 11.5px">{{chartHint}}</span></div>
+<div style="position: relative; height: 196px; margin-top: 6px" role="img" aria-label="{{dialAria}}">
+<i style="position: absolute; left: {{nowX}}; right: 0; top: 0; height: 180px; background: repeating-linear-gradient(135deg, transparent 0 5px, rgba(67,40,28,.05) 5px 6px); border-radius: 0 10px 10px 0"></i>
+<button type="button" aria-label="Mood lane" onClick="{{pickMood}}" style="position: absolute; left: 0; right: 0; top: 0; height: 62px; border-radius: 12px; background: {{lane.mood}}; transition: background .35s"></button>
+<button type="button" aria-label="Move lane" onClick="{{pickMove}}" style="position: absolute; left: 0; right: 0; top: 68px; height: 54px; border-radius: 12px; background: {{lane.move}}; transition: background .35s"></button>
+<button type="button" aria-label="Nourish lane" onClick="{{pickNour}}" style="position: absolute; left: 0; right: 0; top: 128px; height: 52px; border-radius: 12px; background: {{lane.nour}}; transition: background .35s"></button>
+<span style="position: absolute; right: 8px; top: 5px; font-size: 10px; letter-spacing: .12em; font-weight: 600; color: {{lc.mood}}; pointer-events: none">MOOD</span>
+<span style="position: absolute; right: 8px; top: 73px; font-size: 10px; letter-spacing: .12em; font-weight: 600; color: {{lc.move}}; pointer-events: none">MOVE</span>
+<span style="position: absolute; right: 8px; top: 133px; font-size: 10px; letter-spacing: .12em; font-weight: 600; color: {{lc.nour}}; pointer-events: none">NOURISH</span>
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 62px; opacity: {{op.mood}}; transition: opacity .35s; pointer-events: none">
+<svg width="100%" height="62" viewBox="0 0 100 62" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; overflow: visible"><path d="{{moodArea}}" fill="#43281C" opacity=".08"></path><path class="drw" d="{{moodPath}}" fill="none" stroke="#43281C" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round"></path></svg>
+</div>
+<div style="position: absolute; inset: 0; opacity: {{op.move}}; transition: opacity .35s; pointer-events: none"><sc-for list="{{bars}}" as="b" hint-placeholder-count="2"><i class="barIn" style="position: absolute; left: calc({{b.x}} - 7px); top: {{b.top}}px; width: 14px; height: {{b.h}}px; border-radius: 7px 7px 3px 3px; background: #66412F; animation-delay: {{b.dl}}s"></i></sc-for></div>
+<sc-for list="{{pts}}" as="p" hint-placeholder-count="5"><button type="button" aria-label="{{p.aria}}" onClick="{{p.pick}}" style="position: absolute; left: calc({{p.x}} - 16px); top: {{p.y}}px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; opacity: {{p.op}}; transition: opacity .35s"><i class="mkIn2" style="display: flex; animation-delay: {{p.dl}}s"><sc-if value="{{p.isMood}}" hint-placeholder-val="true"><i style="width: 14px; height: 14px; border-radius: 50%; background: #F6F3EC; border: 2.5px solid #43281C; display: block; transition: width .3s, height .3s"></i></sc-if><sc-if value="{{p.isMove}}" hint-placeholder-val="false"><i style="width: 22px; height: 22px; border-radius: 50%; background: #FCFAF5; border: 1px solid #CDB8AB; display: flex; align-items: center; justify-content: center; color: #66412F"><svg class="sk" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="m-rise"><path d="M8.200 12h7.600"></path><path class="ia" d="M6 5.500C8.700 8 8.700 16 6 18.500C3.300 16 3.300 8 6 5.500Z"></path><path class="ia" d="M18 5.500C20.700 8 20.700 16 18 18.500C15.300 16 15.300 8 18 5.500Z"></path></g></svg></i></sc-if><sc-if value="{{p.isNour}}" hint-placeholder-val="false"><i style="width: 26px; height: 26px; border-radius: 50%; background: #FCFAF5; border: 1px solid #CDB8AB; display: flex; align-items: center; justify-content: center"><svg class="cBowl" width="18" height="18" viewBox="0 0 40 40" fill="none" stroke="#43281C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="st" d="M15 11c-1.5-1.6 1.5-3 0-5" stroke="#97735F"></path><path class="st b" d="M20 10c-1.5-1.6 1.5-3 0-5" stroke="#97735F"></path><g class="lf"><path d="M24 17c1-4 4-6 8-6-.4 4-3 6.4-8 6Z" fill="#CDB8AB"></path></g><circle cx="15" cy="17" r="2.4" fill="#CDB8AB" stroke="none"></circle><circle cx="20" cy="16" r="2.2" fill="#97735F" stroke="none"></circle><path d="M6 18.5h28c0 7-6 12-14 12S6 25.5 6 18.5Z" fill="#E6D9D0"></path><path d="M15 33h10"></path></svg></i></sc-if></i></button></sc-for>
+<i style="position: absolute; left: {{nowX}}; top: -4px; height: 188px; width: 1.5px; margin-left: -.75px; background: #43281C; pointer-events: none"></i>
+<span style="position: absolute; left: {{nowX}}; top: -6px; margin-left: -5px; width: 10px; height: 10px; border-radius: 50%; background: #43281C; pointer-events: none"><i class="pl" style="position: absolute; inset: -3px; border-radius: 50%; border: 1px solid #43281C"></i></span>
+<sc-if value="{{tip.show}}" hint-placeholder-val="false"><span class="tipIn" style="position: absolute; left: calc({{tip.x}} - {{tip.shift}}px); top: {{tip.y}}px; width: 150px; background: #43281C; color: #F6F3EC; border-radius: 12px; padding: 7px 10px; font-size: 11.5px; line-height: 1.3; pointer-events: none; z-index: 3; box-shadow: 0 10px 20px -12px #43281C"><b style="font-weight: 600">{{tip.t}} · {{tip.txt}}</b><br><span style="opacity: .75">{{tip.sub}}</span></span></sc-if>
+<div class="row mu" style="position: absolute; left: 0; right: 0; bottom: 0; justify-content: space-between; font-size: 10px; pointer-events: none"><span>06</span><span>09</span><span>12</span><span>15</span><span>18</span><span>21</span><span>24</span></div>
+</div>
+</div>
+
+<div class="up d2" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" onClick="{{t.pick}}" class="col {{t.cls}}" style="height: 82px; border-radius: 18px; padding: 8px 11px 9px; gap: 2px; background: {{t.bg}}; color: {{t.fg}}; border: 1px solid {{t.bd}}; transition: background .35s, color .35s"><span class="row" style="gap: 6px"><span style="display: flex; width: 34px; height: 34px; margin-left: -4px"><sc-if value="{{t.isMood}}" hint-placeholder-val="true"><svg class="cSun" width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="#43281C" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><g class="rays" stroke="#97735F"><path d="M20 2.5v4" transform="rotate(0 20 20)"></path><path d="M20 2.5v4" transform="rotate(45 20 20)"></path><path d="M20 2.5v4" transform="rotate(90 20 20)"></path><path d="M20 2.5v4" transform="rotate(135 20 20)"></path><path d="M20 2.5v4" transform="rotate(180 20 20)"></path><path d="M20 2.5v4" transform="rotate(225 20 20)"></path><path d="M20 2.5v4" transform="rotate(270 20 20)"></path><path d="M20 2.5v4" transform="rotate(315 20 20)"></path></g><g class="face"><circle cx="20" cy="20" r="10" fill="#E6D9D0"></circle><circle cx="16.4" cy="18.2" r="1.1" fill="#43281C" stroke="none"></circle><circle cx="23.6" cy="18.2" r="1.1" fill="#43281C" stroke="none"></circle><circle cx="14.2" cy="22" r="1.5" fill="#CDB8AB" stroke="none"></circle><circle cx="25.8" cy="22" r="1.5" fill="#CDB8AB" stroke="none"></circle><path d="{{mouth}}"></path></g></svg></sc-if><sc-if value="{{t.isMove}}" hint-placeholder-val="false"><svg width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="kbArc" stroke="#97735F"><path d="M4 18c-1.6 3.4-1.6 7.6 0 11"></path><path d="M36 18c1.6 3.4 1.6 7.6 0 11"></path></g><g class="kb"><path d="M13 17.5V12.5a7 7 0 0 1 14 0v5" stroke-width="3.2"></path><path d="M8.5 26c0-6.6 5.2-11.5 11.5-11.5S31.5 19.4 31.5 26c0 2.9-1 5.4-2.7 7.3H11.2C9.5 31.4 8.5 28.9 8.5 26Z" fill="#E6D9D0"></path><path d="M13.5 21.5c1.4-2 3.6-3.1 6-3.2" stroke="#FCFAF5" stroke-width="2.2"></path><path d="M14 28.5h12" stroke="#97735F" stroke-width="2"></path></g></svg></sc-if><sc-if value="{{t.isNour}}" hint-placeholder-val="false"><svg class="cBowl" width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="#43281C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="st" d="M15 11c-1.5-1.6 1.5-3 0-5" stroke="#97735F"></path><path class="st b" d="M20 10c-1.5-1.6 1.5-3 0-5" stroke="#97735F"></path><g class="lf"><path d="M24 17c1-4 4-6 8-6-.4 4-3 6.4-8 6Z" fill="#CDB8AB"></path></g><circle cx="15" cy="17" r="2.4" fill="#CDB8AB" stroke="none"></circle><circle cx="20" cy="16" r="2.2" fill="#97735F" stroke="none"></circle><path d="M6 18.5h28c0 7-6 12-14 12S6 25.5 6 18.5Z" fill="#E6D9D0"></path><path d="M15 33h10"></path></svg></sc-if></span><span style="font-weight: 600; font-size: 13.5px">{{t.name}}</span></span><span class="row" style="gap: 6px; font-size: 11.5px; opacity: .8"><i class="shp {{t.shape}}" style="background: {{t.fg}}"></i>{{t.count}}</span><i style="height: 3px; flex: none; margin-top: 2px; border-radius: 2px; background: {{t.track}}; position: relative; overflow: hidden; display: block"><i style="position: absolute; left: 0; top: 0; bottom: 0; width: {{t.pctW}}; background: {{t.fg}}; border-radius: 2px; transition: width 1s cubic-bezier(.3,1.2,.4,1)"></i></i></button></sc-for>
+</div>
+
+<div class="cd up d3" style="margin-top: 10px; padding: 12px 14px">
+<div class="row"><span class="eb f1">Quick add · {{secName}}</span><span class="mu" style="font-size: 11.5px">Logs at 14:20</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px"><sc-for list="{{quick}}" as="q" hint-placeholder-count="3"><button type="button" class="{{q.cls}}" onClick="{{q.pick}}" style="height: 32px; padding: 0 11px; font-size: 12.5px">{{q.label}}</button></sc-for></div>
+<sc-if value="{{cuClosed}}" hint-placeholder-val="true"><div class="row" style="gap: 6px; margin-top: 8px">
+<a href="{{a0.href}}" class="row" style="flex: 1; height: 38px; border-radius: 12px; background: #43281C; color: #F6F3EC; justify-content: center; gap: 6px; font-size: 12.5px; font-weight: 600; text-decoration: none; white-space: nowrap"><svg class="sk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>{{a0.label}}</a>
+<a href="{{a1.href}}" class="row" style="flex: 1; height: 38px; border-radius: 12px; background: #F2EAE4; color: #543425; justify-content: center; gap: 6px; font-size: 12.5px; font-weight: 600; text-decoration: none; white-space: nowrap"><svg class="sk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(12 12)"><g class="m-turn"><g transform="translate(0 0) rotate(0)"><path class="ia" d="M0 0C2.9 -2.70 2.75 -7.20 0 -9C-2.75 -7.20 -2.9 -2.70 0 0Z"></path></g><g transform="translate(0 0) rotate(90)"><path d="M0 0C2.9 -2.70 2.75 -7.20 0 -9C-2.75 -7.20 -2.9 -2.70 0 0Z"></path></g><g transform="translate(0 0) rotate(180)"><path class="ia" d="M0 0C2.9 -2.70 2.75 -7.20 0 -9C-2.75 -7.20 -2.9 -2.70 0 0Z"></path></g><g transform="translate(0 0) rotate(270)"><path d="M0 0C2.9 -2.70 2.75 -7.20 0 -9C-2.75 -7.20 -2.9 -2.70 0 0Z"></path></g></g></g></svg>{{a1.label}}</a>
+<button type="button" onClick="{{toggleCustom}}" class="row" style="flex: 1; height: 38px; border-radius: 12px; border: 1px dashed {{cuBd}}; background: {{cuBg}}; justify-content: center; gap: 6px; font-size: 12.5px; font-weight: 600; white-space: nowrap; transition: background .3s"><svg class="sk" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>{{a2label}}</button>
+</div></sc-if><sc-if value="{{cuOpen}}" hint-placeholder-val="false"><div class="row cIn2" style="margin-top: 8px; gap: 6px"><div class="row f1" style="height: 40px; border-radius: 12px; border: 1.5px solid #43281C; padding: 0 12px; background: #FCFAF5; font-size: 13px"><span>{{cuText}}</span><i class="caret"></i></div><button type="button" onClick="{{toggleCustom}}" aria-label="Cancel" style="width: 40px; height: 40px; border-radius: 12px; border: 1px solid #DDD8CB; display: flex; align-items: center; justify-content: center; flex: none"><svg class="sk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button type="button" onClick="{{addCustom}}" style="height: 40px; padding: 0 16px; border-radius: 12px; background: #43281C; color: #F6F3EC; font-weight: 600; font-size: 13px">Add</button></div></sc-if>
+</div>
+<div class="up d4" style="margin-top: 12px">
+<div class="row" style="margin-bottom: 4px"><span class="eb f1">Coming up today</span><span class="mu" style="font-size: 11.5px">{{rmCount}} reminders on</span></div>
+<sc-for list="{{upcoming}}" as="u" hint-placeholder-count="3"><div class="row" style="height: 46px; gap: 10px; border-bottom: 1px solid {{u.line}}"><span class="dp" style="width: 42px; font-size: 15px">{{u.t}}</span><span style="display: flex; width: 30px; height: 30px"><sc-if value="{{u.isMood}}" hint-placeholder-val="false"><svg class="cSun" width="30" height="30" viewBox="0 0 40 40" fill="none" stroke="#43281C" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><g class="rays" stroke="#97735F"><path d="M20 2.5v4" transform="rotate(0 20 20)"></path><path d="M20 2.5v4" transform="rotate(45 20 20)"></path><path d="M20 2.5v4" transform="rotate(90 20 20)"></path><path d="M20 2.5v4" transform="rotate(135 20 20)"></path><path d="M20 2.5v4" transform="rotate(180 20 20)"></path><path d="M20 2.5v4" transform="rotate(225 20 20)"></path><path d="M20 2.5v4" transform="rotate(270 20 20)"></path><path d="M20 2.5v4" transform="rotate(315 20 20)"></path></g><g class="face"><circle cx="20" cy="20" r="10" fill="#E6D9D0"></circle><circle cx="16.4" cy="18.2" r="1.1" fill="#43281C" stroke="none"></circle><circle cx="23.6" cy="18.2" r="1.1" fill="#43281C" stroke="none"></circle><circle cx="14.2" cy="22" r="1.5" fill="#CDB8AB" stroke="none"></circle><circle cx="25.8" cy="22" r="1.5" fill="#CDB8AB" stroke="none"></circle><path d="M16 23c2.3 2.2 5.7 2.2 8 0"></path></g></svg></sc-if><sc-if value="{{u.isMove}}" hint-placeholder-val="true"><svg width="30" height="30" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="kbArc" stroke="#97735F"><path d="M4 18c-1.6 3.4-1.6 7.6 0 11"></path><path d="M36 18c1.6 3.4 1.6 7.6 0 11"></path></g><g class="kb"><path d="M13 17.5V12.5a7 7 0 0 1 14 0v5" stroke-width="3.2"></path><path d="M8.5 26c0-6.6 5.2-11.5 11.5-11.5S31.5 19.4 31.5 26c0 2.9-1 5.4-2.7 7.3H11.2C9.5 31.4 8.5 28.9 8.5 26Z" fill="#E6D9D0"></path><path d="M13.5 21.5c1.4-2 3.6-3.1 6-3.2" stroke="#FCFAF5" stroke-width="2.2"></path><path d="M14 28.5h12" stroke="#97735F" stroke-width="2"></path></g></svg></sc-if><sc-if value="{{u.isNour}}" hint-placeholder-val="false"><svg class="cBowl" width="30" height="30" viewBox="0 0 40 40" fill="none" stroke="#43281C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="st" d="M15 11c-1.5-1.6 1.5-3 0-5" stroke="#97735F"></path><path class="st b" d="M20 10c-1.5-1.6 1.5-3 0-5" stroke="#97735F"></path><g class="lf"><path d="M24 17c1-4 4-6 8-6-.4 4-3 6.4-8 6Z" fill="#CDB8AB"></path></g><circle cx="15" cy="17" r="2.4" fill="#CDB8AB" stroke="none"></circle><circle cx="20" cy="16" r="2.2" fill="#97735F" stroke="none"></circle><path d="M6 18.5h28c0 7-6 12-14 12S6 25.5 6 18.5Z" fill="#E6D9D0"></path><path d="M15 33h10"></path></svg></sc-if></span><span class="col f1" style="min-width: 0"><span style="font-weight: 600; font-size: 13.5px">{{u.txt}}</span><span class="mu" style="font-size: 11.5px">{{u.sub}}</span></span><button type="button" onClick="{{u.pick}}" aria-label="{{u.aria}}" class="{{u.cls}}" style="width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: {{u.bg}}; color: {{u.fg}}; transition: background .3s, color .3s"><svg class="sk" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(12 4)"><path class="m-swing" d="M0 0C-3.500 0 -5 3 -5 6.500V11l-1.500 2h13L5 11V6.500C5 3 3.500 0 0 0Z"></path></g><circle class="ia" cx="12" cy="19.800" r="1.600"></circle></svg></button></div></sc-for>
+</div>
+<div class="dock"><span class="on"><svg class="sk" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 19h17"></path><g transform="translate(12 19) rotate(0)"><path class="ia m-sway" d="M0 0C3.4 -3.15 3.23 -8.40 0 -10.5C-3.23 -8.40 -3.4 -3.15 0 0Z"></path></g><g transform="translate(12 19) rotate(-54)"><path class="m-sway k2" d="M0 0C2.7 -2.40 2.56 -6.40 0 -8C-2.56 -6.40 -2.7 -2.40 0 0Z"></path></g><g transform="translate(12 19) rotate(54)"><path class="m-sway k3" d="M0 0C2.7 -2.40 2.56 -6.40 0 -8C-2.56 -6.40 -2.7 -2.40 0 0Z"></path></g></svg>Today</span><span class=""><svg class="sk" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="m-rise"><path d="M8.200 12h7.600"></path><path class="ia" d="M6 5.500C8.700 8 8.700 16 6 18.500C3.300 16 3.300 8 6 5.500Z"></path><path class="ia" d="M18 5.500C20.700 8 20.700 16 18 18.500C15.300 16 15.300 8 18 5.500Z"></path></g></svg>Move</span><i class="kai" aria-label="Kai"><svg class="gy" width="26" height="26" viewBox="-100 -100 200 200" aria-hidden="true"><g transform="rotate(0.0)"><g class="pt" style="--i: 0"><path d="M0 0C40 -27.6 38.0 -73.6 0 -92C-38.0 -73.6 -40 -27.6 0 0Z" fill="none" stroke="#F6F3EC" stroke-width="11"></path></g></g><g transform="rotate(90.0)"><g class="pt" style="--i: 1"><path d="M0 0C40 -27.6 38.0 -73.6 0 -92C-38.0 -73.6 -40 -27.6 0 0Z" fill="none" stroke="#F6F3EC" stroke-width="11"></path></g></g><g transform="rotate(180.0)"><g class="pt" style="--i: 2"><path d="M0 0C40 -27.6 38.0 -73.6 0 -92C-38.0 -73.6 -40 -27.6 0 0Z" fill="none" stroke="#F6F3EC" stroke-width="11"></path></g></g><g transform="rotate(270.0)"><g class="pt" style="--i: 3"><path d="M0 0C40 -27.6 38.0 -73.6 0 -92C-38.0 -73.6 -40 -27.6 0 0Z" fill="none" stroke="#F6F3EC" stroke-width="11"></path></g></g><g transform="rotate(45.0)"><g class="pt" style="--i: 0"><path d="M0 0C22 -16.8 20.9 -44.8 0 -56C-20.9 -44.8 -22 -16.8 0 0Z" fill="#F6F3EC" stroke="#F6F3EC" stroke-width="1"></path></g></g><g transform="rotate(135.0)"><g class="pt" style="--i: 1"><path d="M0 0C22 -16.8 20.9 -44.8 0 -56C-20.9 -44.8 -22 -16.8 0 0Z" fill="#F6F3EC" stroke="#F6F3EC" stroke-width="1"></path></g></g><g transform="rotate(225.0)"><g class="pt" style="--i: 2"><path d="M0 0C22 -16.8 20.9 -44.8 0 -56C-20.9 -44.8 -22 -16.8 0 0Z" fill="#F6F3EC" stroke="#F6F3EC" stroke-width="1"></path></g></g><g transform="rotate(315.0)"><g class="pt" style="--i: 3"><path d="M0 0C22 -16.8 20.9 -44.8 0 -56C-20.9 -44.8 -22 -16.8 0 0Z" fill="#F6F3EC" stroke="#F6F3EC" stroke-width="1"></path></g></g></svg></i><span class=""><svg class="sk" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 12.500h17c0 4.400-3.800 7.500-8.500 7.500s-8.500-3.100-8.500-7.500Z"></path><g transform="translate(10.5 12.5) rotate(14)"><path class="ia m-sway" d="M0 0C2.6 -2.70 2.47 -7.20 0 -9C-2.47 -7.20 -2.6 -2.70 0 0Z"></path></g><g transform="translate(14.5 12.5) rotate(40)"><path class="m-sway k2" d="M0 0C1.9 -1.68 1.80 -4.48 0 -5.6C-1.80 -4.48 -1.9 -1.68 0 0Z"></path></g></svg>Nourish</span><span class=""><svg class="sk" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500C8.500 8 6.500 11 6.500 14.500a5.500 5.500 0 0 0 11 0C17.500 11 15.500 8 12 3.500Z"></path><circle class="ia m-pulse" cx="12" cy="14.600" r="2.500"></circle></svg>Health</span></div>
+</div>
+</template><div id="root"></div><script>(function(){var L=[{"r": [37, 505, 101, 38], "to": "Checkin"}, {"r": [144, 505, 101, 38], "to": "Kai"}, {"r": [101, 772, 54, 38], "to": "Move"}, {"r": [169, 765, 52, 52], "to": "Kai"}, {"r": [235, 772, 54, 38], "to": "Nourish"}, {"r": [302, 772, 54, 38], "to": "Health"}];
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#screen="]');if(a){e.preventDefault();parent.postMessage({sokkai:'go',to:a.getAttribute('href').slice(8)},'*');return;}var x=e.clientX,y=e.clientY;
+for(var i=0;i<L.length;i++){var r=L[i].r;if(x>=r[0]&&x<=r[0]+r[2]&&y>=r[1]&&y<=r[1]+r[3]){parent.postMessage({sokkai:'go',to:L[i].to},'*');return;}}
+parent.postMessage({sokkai:'miss'},'*');});})();</script></body></html>

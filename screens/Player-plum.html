@@ -1,0 +1,227 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sokkai · Workout player · Plum</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap">
+<style>
+body{margin:0;overflow:hidden}
+sc-if,sc-for{display:contents}
+.ph{width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;background:#F6F3EC;color:#17231F;font-family:'Jost',sans-serif;font-size:15px;line-height:1.38;display:flex;flex-direction:column;padding:26px 22px 0;-webkit-font-smoothing:antialiased}
+.ph *{box-sizing:border-box}
+.ph.dk{background:#3B1D3F;color:#F6F3EC}
+:where(.ph) button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;border:0;padding:0;background:none;text-align:inherit}
+.dp{font-family:'Jost',sans-serif;font-weight:400;letter-spacing:-.02em;line-height:1.08;margin:0}
+.eb{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#6B736D}
+.dk .eb,.gc .eb{color:#C4AFC8}
+.mu{color:#6B736D}
+.row{display:flex;align-items:center;gap:12px}
+.col{display:flex;flex-direction:column}
+.f1{flex:1;min-width:0}
+.ib{width:42px;height:42px;border-radius:50%;border:1px solid #DDD8CB;display:flex;align-items:center;justify-content:center;flex:none;background:#FCFAF5}
+.dk .ib{border-color:rgba(246,243,236,.25);background:transparent}
+.cd{background:#FCFAF5;border:1px solid #DDD8CB;border-radius:22px;padding:16px}
+.gc{background:#3B1D3F;color:#F6F3EC;border-radius:26px;padding:20px;position:relative;overflow:hidden}
+.tc{background:#EFE8F0;border-radius:22px;padding:16px}
+.hr{height:1px;background:#DDD8CB;flex:none}
+.ph .bt{height:56px;border-radius:28px;background:#3B1D3F;color:#F6F3EC;font-weight:600;font-size:15.5px;display:flex;align-items:center;justify-content:center;gap:10px;flex:none;transition:transform .15s,background .25s}
+.ph .bt:active{transform:scale(.98)}
+.ph .bt.lt{background:#F6F3EC;color:#3B1D3F}
+.ph .bt.ol{background:transparent;color:#17231F;border:1px solid #17231F}
+.dk .bt.ol{color:#F6F3EC;border-color:rgba(246,243,236,.5)}
+.ph .ch{height:40px;padding:0 16px;border-radius:20px;border:1px solid #DDD8CB;background:#FCFAF5;display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:500;flex:none;transition:background .25s,color .25s,border-color .25s}
+.ph .ch.on{background:#3B1D3F;border-color:#3B1D3F;color:#F6F3EC}
+.tg{height:24px;padding:0 10px;border-radius:12px;background:#EFE8F0;color:#4A2850;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px;flex:none}
+.gc .tg{background:rgba(246,243,236,.14);color:#F6F3EC}
+.dock{position:absolute;left:18px;right:18px;bottom:20px;height:66px;border-radius:33px;background:#FCFAF5;border:1px solid #DDD8CB;display:flex;align-items:center;justify-content:space-around;padding:0 8px;box-shadow:0 22px 34px -26px rgba(59,29,63,.55);z-index:5}
+.dock span{width:54px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:500;color:#8C938D}
+.dock span.on{color:#3B1D3F;font-weight:600}
+.dock .kai{width:52px;height:52px;border-radius:50%;background:#3B1D3F;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 10px 18px -10px #3B1D3F}
+.fld{height:58px;border-radius:18px;border:1px solid #DDD8CB;background:#FCFAF5;display:flex;align-items:center;gap:12px;padding:0 16px;color:#6B736D}
+.fld .col span:first-child{font-size:11px}
+.fld .col span:last-child{color:#17231F;font-weight:500;font-size:14.5px}
+.blm{perspective:800px;position:relative;flex:none}
+.blm .in{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(16deg) rotateY(-10deg);animation:sway 9s ease-in-out infinite alternate}
+.blm.flat .in{transform:none;animation:none}
+@keyframes sway{from{transform:rotateX(20deg) rotateY(-16deg)}to{transform:rotateX(8deg) rotateY(14deg)}}
+.bl{position:absolute;inset:0;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.bl svg{display:block;width:100%;height:100%;overflow:visible}
+.br{animation:br 5s ease-in-out infinite}
+@keyframes br{50%{transform:scale(1.045)}}
+.up{animation:up .9s cubic-bezier(.2,.8,.2,1) backwards}
+.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}.d4{animation-delay:.42s}.d5{animation-delay:.54s}.d6{animation-delay:.66s}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.fd{animation:fd 1.2s ease backwards}
+@keyframes fd{from{opacity:0}}
+.ls{animation:ls 1.6s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes ls{from{letter-spacing:.6em;opacity:0}}
+.dr{stroke-dasharray:1400;animation:dr 2.4s ease-out backwards}
+@keyframes dr{from{stroke-dashoffset:1400}}
+.spin{animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.flt{animation:flt 6s ease-in-out infinite alternate}
+@keyframes flt{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
+.frm{overflow:hidden;position:relative}
+.frm > .strip{display:flex;height:100%;animation:frm var(--fd,2.4s) steps(var(--fn,8)) infinite}
+.frm > .strip > *{flex:none}
+@keyframes frm{to{transform:translateX(-100%)}}
+.sw{width:50px;height:28px;border-radius:14px 5px 14px 5px;border:1.5px solid #C4AFC8;background:transparent;position:relative;flex:none;transition:background .35s,border-color .35s,border-radius .45s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:19px;height:19px;border-radius:10px 3px 10px 3px;background:#C4AFC8;transition:transform .5s cubic-bezier(.3,1.5,.5,1),background .35s,border-radius .45s}
+.sw::before{content:"";position:absolute;right:8px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#C4AFC8;transition:opacity .3s,transform .4s}
+.sw.on{background:#3B1D3F;border-color:#3B1D3F;border-radius:5px 14px 5px 14px}
+.sw.on::after{transform:translateX(22px) rotate(180deg);background:#F6F3EC;border-radius:3px 10px 3px 10px}
+.sw.on::before{opacity:0;transform:scale(0)}
+.wv{animation:wv 5s linear infinite}
+@keyframes wv{to{transform:translateX(-50%)}}
+.pl{animation:pl 2.4s ease-out infinite}
+@keyframes pl{from{transform:scale(1);opacity:.5}to{transform:scale(1.9);opacity:0}}
+.ty i{width:6px;height:6px;border-radius:50%;background:#8A6491;display:inline-block;animation:ty 1.2s ease-in-out infinite}
+.ty i:nth-child(2){animation-delay:.15s}.ty i:nth-child(3){animation-delay:.3s}
+@keyframes ty{0%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-4px);opacity:1}}
+
+.gl{position:absolute;inset:-12%;border-radius:50%;animation:gl 5.5s ease-in-out infinite}
+@keyframes gl{0%,100%{transform:scale(.82);opacity:.55}50%{transform:scale(1.12);opacity:1}}
+.l2 svg{animation:unf 1.5s cubic-bezier(.2,.8,.2,1) backwards,lvA 8s ease-in-out 1.5s infinite}
+.l1 svg{animation:unf 1.8s cubic-bezier(.2,.8,.2,1) .28s backwards,lvB 10s ease-in-out 2.08s infinite}
+.l0 svg{animation:unf 2.1s cubic-bezier(.2,.8,.2,1) .56s backwards,lvA 13s ease-in-out 2.66s infinite}
+@keyframes unf{from{transform:scale(.12) rotate(-80deg);opacity:0}}
+@keyframes lvA{0%,100%{transform:rotate(0) scale(1)}35%{transform:rotate(6deg) scale(1.04)}70%{transform:rotate(-4deg) scale(1.012)}}
+@keyframes lvB{0%,100%{transform:rotate(0) scale(1)}35%{transform:rotate(-6deg) scale(1.035)}70%{transform:rotate(4deg) scale(1.01)}}
+.pt{animation:pt 4.8s ease-in-out infinite;animation-delay:calc(var(--i) * .2s + 2.4s)}
+@keyframes pt{0%,100%{transform:scale(1)}50%{transform:scale(1.075)}}
+.cr{animation:cr 3.6s ease-out 2s infinite;opacity:0}.cr.c2{animation-delay:3.8s}
+@keyframes cr{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.2);opacity:0}}
+.stm{animation:spin 26s linear infinite}
+.gy{animation:gy 7s ease-in-out infinite}
+@keyframes gy{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(45deg) scale(1.08)}}
+.gy .pt{animation:none}
+.blm.flat svg,.blm.flat .pt,.blm.flat .cr,.blm.flat .stm{animation:none}
+
+.ia{fill:currentColor;fill-opacity:.2}
+.sk path,.sk circle,.sk rect{stroke-dasharray:90;animation:skDraw 1.5s ease-in-out backwards}
+.sk > :nth-child(2),.sk > :nth-child(2) path{animation-delay:.16s}
+.sk > :nth-child(3),.sk > :nth-child(3) path{animation-delay:.32s}
+.sk > :nth-child(4),.sk > :nth-child(4) path{animation-delay:.48s}
+@keyframes skDraw{0%{stroke-dashoffset:90;fill-opacity:0}75%{stroke-dashoffset:0}}
+@keyframes skDrawS{0%{stroke-dashoffset:90;fill-opacity:0}75%{stroke-dashoffset:0}}
+.ion .sk path,.ion .sk circle,.ion .sk rect{animation:skDraw 1.5s ease-in-out backwards,skDrawS 1.1s ease-in-out}
+.sk .m-pulse{transform-box:fill-box;transform-origin:center}
+@keyframes mSway{0%,100%{transform:rotate(0)}30%{transform:rotate(15deg)}65%{transform:rotate(-9deg)}}
+@keyframes mSwayS{0%,100%{transform:rotate(0)}30%{transform:rotate(15deg)}65%{transform:rotate(-9deg)}}
+.sk .m-sway{animation:skDraw 1.5s ease-in-out backwards,mSway 1.5s ease-in-out 2}
+.ion .sk .m-sway{animation:skDraw 1.5s ease-in-out backwards,mSway 1.5s ease-in-out 2,skDrawS 1.1s ease-in-out,mSwayS 1.5s ease-in-out 2}
+@keyframes mPulse{0%,100%{transform:scale(1)}40%{transform:scale(1.4)}70%{transform:scale(.88)}}
+@keyframes mPulseS{0%,100%{transform:scale(1)}40%{transform:scale(1.4)}70%{transform:scale(.88)}}
+.sk .m-pulse{animation:skDraw 1.5s ease-in-out backwards,mPulse 1.2s ease-in-out 2}
+.ion .sk .m-pulse{animation:skDraw 1.5s ease-in-out backwards,mPulse 1.2s ease-in-out 2,skDrawS 1.1s ease-in-out,mPulseS 1.2s ease-in-out 2}
+@keyframes mRise{0%,100%{transform:translateY(0)}40%{transform:translateY(-2.6px)}72%{transform:translateY(.8px)}}
+@keyframes mRiseS{0%,100%{transform:translateY(0)}40%{transform:translateY(-2.6px)}72%{transform:translateY(.8px)}}
+.sk .m-rise{animation:skDraw 1.5s ease-in-out backwards,mRise 1.3s ease-in-out 2}
+.ion .sk .m-rise{animation:skDraw 1.5s ease-in-out backwards,mRise 1.3s ease-in-out 2,skDrawS 1.1s ease-in-out,mRiseS 1.3s ease-in-out 2}
+@keyframes mSwing{0%,100%{transform:rotate(0)}25%{transform:rotate(-15deg)}60%{transform:rotate(13deg)}82%{transform:rotate(-5deg)}}
+@keyframes mSwingS{0%,100%{transform:rotate(0)}25%{transform:rotate(-15deg)}60%{transform:rotate(13deg)}82%{transform:rotate(-5deg)}}
+.sk .m-swing{animation:skDraw 1.5s ease-in-out backwards,mSwing 1.4s ease-in-out 2}
+.ion .sk .m-swing{animation:skDraw 1.5s ease-in-out backwards,mSwing 1.4s ease-in-out 2,skDrawS 1.1s ease-in-out,mSwingS 1.4s ease-in-out 2}
+@keyframes mGrow{0%{transform:scaleY(.3)}60%{transform:scaleY(1.1)}100%{transform:scaleY(1)}}
+@keyframes mGrowS{0%{transform:scaleY(.3)}60%{transform:scaleY(1.1)}100%{transform:scaleY(1)}}
+.sk .m-grow{animation:skDraw 1.5s ease-in-out backwards,mGrow 1.3s ease-in-out 2}
+.ion .sk .m-grow{animation:skDraw 1.5s ease-in-out backwards,mGrow 1.3s ease-in-out 2,skDrawS 1.1s ease-in-out,mGrowS 1.3s ease-in-out 2}
+@keyframes mTurn{0%{transform:rotate(-180deg)}100%{transform:rotate(0)}}
+@keyframes mTurnS{0%{transform:rotate(-180deg)}100%{transform:rotate(0)}}
+.sk .m-turn{animation:skDraw 1.5s ease-in-out backwards,mTurn 1.6s ease-in-out 2}
+.ion .sk .m-turn{animation:skDraw 1.5s ease-in-out backwards,mTurn 1.6s ease-in-out 2,skDrawS 1.1s ease-in-out,mTurnS 1.6s ease-in-out 2}
+@keyframes mTick{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+@keyframes mTickS{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+.sk .m-tick{animation:skDraw 1.5s ease-in-out backwards,mTick 1.8s ease-in-out 2}
+.ion .sk .m-tick{animation:skDraw 1.5s ease-in-out backwards,mTick 1.8s ease-in-out 2,skDrawS 1.1s ease-in-out,mTickS 1.8s ease-in-out 2}
+.sk .m-draw{stroke-dasharray:60}
+
+.rdo{width:26px;height:26px;border-radius:50%;border:1.5px solid;display:flex;align-items:center;justify-content:center;flex:none;transition:border-color .3s,background .35s}
+.ms .gy,.rdo .gy{animation:none}
+.rdo>i{display:flex;transition:transform .55s cubic-bezier(.3,1.6,.5,1)}
+.cbx{width:26px;height:26px;border-radius:13px 4px 13px 4px;border:1.5px solid;display:flex;align-items:center;justify-content:center;flex:none;transition:background .3s,border-color .3s}
+.tk{transform-origin:50% 100%;animation:tk 2.6s ease-in-out infinite}
+@keyframes tk{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.28)}}
+.dropb{width:54px;height:54px;border-radius:0 50% 50% 50%;transform:rotate(45deg);overflow:hidden;position:relative;border:1.5px solid;flex:none}
+.dropb>i{position:absolute;inset:-22%;transform:rotate(-45deg);display:block}
+.liq{position:absolute;left:0;right:0;bottom:0;transition:height .8s cubic-bezier(.3,1.2,.4,1)}
+.liq svg{position:absolute;left:0;top:-7px;width:200%;height:8px;animation:wv 2.2s linear infinite}
+.liq svg.b{opacity:.4;animation-duration:3.4s;top:-9px}
+
+.pill{position:absolute;top:4px;bottom:4px;left:4px;border-radius:16px;background:#FCFAF5;box-shadow:0 4px 10px -6px rgba(59,29,63,.5);transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.segw{display:flex;background:#EDE9DE;border-radius:20px;padding:4px;position:relative;flex:none}
+.segw button{flex:1;height:36px;position:relative;font-size:13px;font-weight:600;text-align:center;transition:color .4s}
+.xA{animation:xA .55s cubic-bezier(.22,1,.36,1)}.xB{animation:xB .55s cubic-bezier(.22,1,.36,1)}
+@keyframes xA{from{opacity:0;transform:translateY(8px)}}
+@keyframes xB{from{opacity:0;transform:translateY(8px)}}
+.spinA{animation:spin 1s linear infinite}
+.grow{transform-origin:50% 100%;animation:grow .9s cubic-bezier(.22,1,.36,1) backwards}
+@keyframes grow{from{transform:scaleY(0)}}
+.bar2{transition:height .7s cubic-bezier(.22,1,.36,1),background .3s}
+.prog{transition:width .3s linear}
+.knob2{transition:stroke-dashoffset 1s linear}
+.stm{animation:stm 2.6s ease-in-out infinite}.stm.b{animation-delay:1s}
+@keyframes stm{0%{opacity:0;transform:translateY(4px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-8px)}}
+.drw2{stroke-dasharray:700;animation:drw2 1.8s cubic-bezier(.22,1,.36,1) .2s backwards}
+@keyframes drw2{from{stroke-dashoffset:700}}
+</style>
+
+<script>
+window.ScreenLogic = class ScreenLogic { constructor(){ this.state = {}; } setState(o){ this.state = Object.assign({}, this.state, o); __render(); } };
+let __c, __tpl, __root;
+function get(scope, path){ let v = scope; for (const k of path.trim().split('.')) { if (v == null) return undefined; v = v[k]; } return v; }
+function sub(str, scope){ return str.replace(/\{\{([^}]+)\}\}/g, (m, p) => { const v = get(scope, p); return v == null ? '' : v; }); }
+function build(node, scope, out){
+  if (node.nodeType === 3) { out.appendChild(document.createTextNode(sub(node.nodeValue, scope))); return; }
+  if (node.nodeType !== 1) return;
+  const tag = node.tagName.toLowerCase();
+  if (tag === 'sc-if') { const m = /\{\{([^}]+)\}\}/.exec(node.getAttribute('value') || ''); if (m && get(scope, m[1])) node.childNodes.forEach(c => build(c, scope, out)); return; }
+  if (tag === 'sc-for') { const m = /\{\{([^}]+)\}\}/.exec(node.getAttribute('list') || ''); const list = (m && get(scope, m[1])) || []; const as = node.getAttribute('as'); list.forEach(it => { const s2 = Object.assign({}, scope); s2[as] = it; node.childNodes.forEach(c => build(c, s2, out)); }); return; }
+  const el = node.cloneNode(false);
+  for (const a of Array.from(node.attributes)) {
+    if (a.name === 'onclick') { const m = /\{\{([^}]+)\}\}/.exec(a.value); el.removeAttribute('onclick'); el.setAttribute('data-click','1'); if (m) { const f = get(scope, m[1]); if (typeof f === 'function') el.addEventListener('click', f); } }
+    else if (a.value.indexOf('{{') >= 0) el.setAttribute(a.name, sub(a.value, scope));
+  }
+  node.childNodes.forEach(c => build(c, scope, el));
+  out.appendChild(el);
+}
+function __render(){ const v = __c.renderVals(); __root.innerHTML = ''; __tpl.content.childNodes.forEach(n => build(n, v, __root)); }
+window.addEventListener('DOMContentLoaded', () => {
+  __tpl = document.getElementById('tpl'); __root = document.getElementById('root');
+  __c = new Component(); const q = new URLSearchParams(location.search).get('s'); if (q) __c.state = JSON.parse(q);
+  if (__c.componentDidMount) __c.componentDidMount();
+  __render();
+});
+</script>
+<script>
+class Component extends ScreenLogic {
+componentDidMount() { this._t = setInterval(() => { const s = Object.assign({ i: 1, t: 12, play: true }, this.state || {}); if (!s.play) return; const M = [['Cat and cow', 'Warm up the spine slowly', 30], ['Glute bridge', 'Press through your heels, ribs down', 45], ['Squat to reach', 'Sit back, reach long at the top', 45], ['Bird dog', 'Opposite arm and leg, move slowly', 40], ['Split squat', 'Left leg forward, 10 reps', 45], ['Split squat', 'Right leg forward, 10 reps', 45], ['Dead bug', 'Keep your low back heavy', 40], ['Child pose', 'Breathe into your back', 30]]; let t = s.t + 1, i = s.i; if (t >= M[i][2]) { t = 0; i = Math.min(M.length - 1, i + 1); } this.setState({ i: i, t: t, play: s.play }); }, 1000); }
+componentWillUnmount() { clearInterval(this._t); }
+renderVals() {
+const s = Object.assign({ i: 1, t: 12, play: true }, this.state || {});
+const M = [['Cat and cow', 'Warm up the spine slowly', 30], ['Glute bridge', 'Press through your heels, ribs down', 45], ['Squat to reach', 'Sit back, reach long at the top', 45], ['Bird dog', 'Opposite arm and leg, move slowly', 40], ['Split squat', 'Left leg forward, 10 reps', 45], ['Split squat', 'Right leg forward, 10 reps', 45], ['Dead bug', 'Keep your low back heavy', 40], ['Child pose', 'Breathe into your back', 30]];
+const m = M[s.i];
+return { n: s.i + 1, move: m[0], cue: m[1], next: s.i < M.length - 1 ? M[s.i + 1][0] : 'Cool down', secs: m[2] - s.t, off: (653.5 * s.t / m[2]).toFixed(1),
+ mCls: s.i % 2 ? 'xA' : 'xB', isPlay: !s.play, isPause: s.play, ppLabel: s.play ? 'Pause' : 'Play',
+ segs: M.map((x, k) => ({ w: k < s.i ? '100%' : (k === s.i ? (s.t / x[2] * 100).toFixed(1) + '%' : '0%') })),
+ toggle: () => this.setState({ play: !s.play }), nextFn: () => this.setState({ i: Math.min(M.length - 1, s.i + 1), t: 0 }), prev: () => this.setState({ i: Math.max(0, s.i - 1), t: 0 }) };
+}
+}
+; window.Component = Component;</script></head><body><template id="tpl">
+<div class="ph dk" style="background: radial-gradient(circle at 50% 30%, #5A3462 0%, #3B1D3F 60%, #28102C 100%)">
+<div class="row up"><a href="#screen=Move" class="ib" aria-label="Back" style="color: #F6F3EC"><svg class="sk" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a><div class="col f1" style="align-items: center"><span style="font-weight: 600">Strength flow</span><span style="font-size: 12px; color: #C4AFC8">Move {{n}} of 8 · 25 min</span></div><button type="button" class="ib" aria-label="Sound"><svg class="sk" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.500c3-2.500 5 2.500 8 0s4-2 6-.500M3 14c3-2.500 5 2.500 8 0"></path><g class="m-rise"><g transform="translate(15 19.5) rotate(52)"><path class="ia" d="M0 0C2.5 -2.10 2.38 -5.60 0 -7C-2.38 -5.60 -2.5 -2.10 0 0Z"></path></g></g></svg></button></div>
+<div class="row up d1" style="gap: 4px; margin-top: 16px"><sc-for list="{{segs}}" as="g" hint-placeholder-count="8"><i style="flex: 1; height: 4px; border-radius: 2px; background: rgba(246,243,236,.18); overflow: hidden; display: block"><i class="prog" style="display: block; height: 100%; width: {{g.w}}; background: #F6F3EC"></i></i></sc-for></div>
+<div style="position: relative; width: 250px; height: 250px; align-self: center; margin-top: 26px; flex: none">
+<svg width="250" height="250" viewBox="-125 -125 250 250" aria-hidden="true" style="position: absolute; inset: 0; transform: rotate(-90deg)"><circle r="104" fill="none" stroke="rgba(246,243,236,.14)" stroke-width="8"></circle><circle class="knob2" r="104" fill="none" stroke="#F6F3EC" stroke-width="8" stroke-linecap="round" stroke-dasharray="653.5 653.5" style="stroke-dashoffset: {{off}}"></circle></svg>
+<div class="col" style="position: absolute; inset: 0; align-items: center; justify-content: center"><span class="dp" style="font-size: 76px; line-height: 1">{{secs}}</span><span style="font-size: 12px; color: #C4AFC8; letter-spacing: .14em">SECONDS LEFT</span></div>
+</div>
+<div class="col {{mCls}}" style="align-items: center; text-align: center; margin-top: 24px"><span class="dp" style="font-size: 32px">{{move}}</span><span style="font-size: 14px; color: #C4AFC8; margin-top: 6px">{{cue}}</span></div>
+<span class="tg" style="align-self: center; margin-top: 14px; height: 28px; padding: 0 12px">Next · {{next}}</span>
+<span class="f1"></span>
+<div class="row" style="justify-content: center; gap: 28px">
+<button type="button" class="ib" aria-label="Previous move" onClick="{{prev}}" style="width: 52px; height: 52px"><svg class="sk" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 9 12l9 6V6ZM6 6v12"/></svg></button>
+<button type="button" aria-label="{{ppLabel}}" onClick="{{toggle}}" style="width: 84px; height: 84px; border-radius: 50%; background: #F6F3EC; color: #3B1D3F; display: flex; align-items: center; justify-content: center; box-shadow: 0 16px 30px -14px #000"><sc-if value="{{isPause}}" hint-placeholder-val="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg></sc-if><sc-if value="{{isPlay}}" hint-placeholder-val="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7L8 5Z"/></svg></sc-if></button>
+<button type="button" class="ib" aria-label="Next move" onClick="{{nextFn}}" style="width: 52px; height: 52px"><svg class="sk" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l9 6-9 6V6ZM18 6v12"/></svg></button>
+</div>
+<div class="row" style="margin: 22px 0 24px; gap: 10px; background: rgba(246,243,236,.08); border: 1px solid rgba(246,243,236,.14); border-radius: 18px; padding: 12px 14px"><i style="width: 28px; height: 28px; border-radius: 50%; background: #F6F3EC; display: flex; align-items: center; justify-content: center; flex: none"><svg class="gy" width="15" height="15" viewBox="-100 -100 200 200" aria-hidden="true"><g transform="rotate(0.0)"><g class="pt" style="--i: 0"><path d="M0 0C40 -27.6 38.0 -73.6 0 -92C-38.0 -73.6 -40 -27.6 0 0Z" fill="none" stroke="#3B1D3F" stroke-width="11"></path></g></g><g transform="rotate(90.0)"><g class="pt" style="--i: 1"><path d="M0 0C40 -27.6 38.0 -73.6 0 -92C-38.0 -73.6 -40 -27.6 0 0Z" fill="none" stroke="#3B1D3F" stroke-width="11"></path></g></g><g transform="rotate(180.0)"><g class="pt" style="--i: 2"><path d="M0 0C40 -27.6 38.0 -73.6 0 -92C-38.0 -73.6 -40 -27.6 0 0Z" fill="none" stroke="#3B1D3F" stroke-width="11"></path></g></g><g transform="rotate(270.0)"><g class="pt" style="--i: 3"><path d="M0 0C40 -27.6 38.0 -73.6 0 -92C-38.0 -73.6 -40 -27.6 0 0Z" fill="none" stroke="#3B1D3F" stroke-width="11"></path></g></g><g transform="rotate(45.0)"><g class="pt" style="--i: 0"><path d="M0 0C22 -16.8 20.9 -44.8 0 -56C-20.9 -44.8 -22 -16.8 0 0Z" fill="#3B1D3F" stroke="#3B1D3F" stroke-width="1"></path></g></g><g transform="rotate(135.0)"><g class="pt" style="--i: 1"><path d="M0 0C22 -16.8 20.9 -44.8 0 -56C-20.9 -44.8 -22 -16.8 0 0Z" fill="#3B1D3F" stroke="#3B1D3F" stroke-width="1"></path></g></g><g transform="rotate(225.0)"><g class="pt" style="--i: 2"><path d="M0 0C22 -16.8 20.9 -44.8 0 -56C-20.9 -44.8 -22 -16.8 0 0Z" fill="#3B1D3F" stroke="#3B1D3F" stroke-width="1"></path></g></g><g transform="rotate(315.0)"><g class="pt" style="--i: 3"><path d="M0 0C22 -16.8 20.9 -44.8 0 -56C-20.9 -44.8 -22 -16.8 0 0Z" fill="#3B1D3F" stroke="#3B1D3F" stroke-width="1"></path></g></g></svg></i><span style="font-size: 13px">Day 12, follicular: your strength is rising. Add weight if it feels easy.</span></div>
+</div>
+</template><div id="root"></div><script>(function(){var L=[{"r": [22, 26, 42, 42], "to": "Move"}];
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#screen="]');if(a){e.preventDefault();parent.postMessage({sokkai:'go',to:a.getAttribute('href').slice(8)},'*');return;}var x=e.clientX,y=e.clientY;
+for(var i=0;i<L.length;i++){var r=L[i].r;if(x>=r[0]&&x<=r[0]+r[2]&&y>=r[1]&&y<=r[1]+r[3]){parent.postMessage({sokkai:'go',to:L[i].to},'*');return;}}
+parent.postMessage({sokkai:'miss'},'*');});})();</script></body></html>
