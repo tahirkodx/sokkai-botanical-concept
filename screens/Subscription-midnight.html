@@ -175,13 +175,40 @@ function build(node, scope, out){
   if (tag === 'sc-for') { const m = /\{\{([^}]+)\}\}/.exec(node.getAttribute('list') || ''); const list = (m && get(scope, m[1])) || []; const as = node.getAttribute('as'); list.forEach(it => { const s2 = Object.assign({}, scope); s2[as] = it; node.childNodes.forEach(c => build(c, s2, out)); }); return; }
   const el = node.cloneNode(false);
   for (const a of Array.from(node.attributes)) {
-    if (a.name === 'onclick') { const m = /\{\{([^}]+)\}\}/.exec(a.value); el.removeAttribute('onclick'); el.setAttribute('data-click','1'); if (m) { const f = get(scope, m[1]); if (typeof f === 'function') el.addEventListener('click', f); } }
+    if (a.name === 'onclick') { const m = /\{\{([^}]+)\}\}/.exec(a.value); el.removeAttribute('onclick'); el.setAttribute('data-click','1'); if (m) { const f = get(scope, m[1]); if (typeof f === 'function') { el.__h = f; el.addEventListener('click', __call); el.__hl = 1; } } }
     else if (a.value.indexOf('{{') >= 0) el.setAttribute(a.name, sub(a.value, scope));
   }
   node.childNodes.forEach(c => build(c, scope, el));
   out.appendChild(el);
 }
-function __render(){ const v = __c.renderVals(); __root.innerHTML = ''; __tpl.content.childNodes.forEach(n => build(n, v, __root)); }
+function __call(e){ if (this.__h) return this.__h.call(this, e); }
+function __key(x){ if (x.nodeType !== 1) return '#' + x.nodeType; const c = (x.getAttribute('class') || '').trim().split(/\s+/)[0]; return x.nodeName + '|' + c; }
+function __patch(o, n){
+  if (o.nodeType === 3 || o.nodeType === 8){ if (o.nodeValue !== n.nodeValue) o.nodeValue = n.nodeValue; return; }
+  for (const at of Array.from(o.attributes)) if (!n.hasAttribute(at.name)) o.removeAttribute(at.name);
+  for (const at of Array.from(n.attributes)) if (o.getAttribute(at.name) !== at.value) o.setAttribute(at.name, at.value);
+  o.__h = n.__h; if (n.__h && !o.__hl){ o.addEventListener('click', __call); o.__hl = 1; }
+  if ('value' in n && n.tagName !== 'BUTTON' && o.value !== n.value && document.activeElement !== o) o.value = n.value;
+  __morph(o, n);
+}
+function __morph(a, b){
+  const an = Array.from(a.childNodes), bn = Array.from(b.childNodes);
+  let j = 0;
+  for (let i = 0; i < bn.length; i++){
+    const n = bn[i], o = an[j], kn = __key(n);
+    if (!o){ a.appendChild(n); continue; }
+    const ko = __key(o);
+    if (ko === kn){ __patch(o, n); j++; continue; }
+    if (bn[i + 1] && __key(bn[i + 1]) === ko){ a.insertBefore(n, o); continue; }
+    let k = -1;
+    for (let m = j + 1; m < an.length && m < j + 12; m++) if (__key(an[m]) === kn){ k = m; break; }
+    if (k > 0){ for (let m = j; m < k; m++) an[m].remove(); __patch(an[k], n); j = k + 1; continue; }
+    if (o.nodeName === n.nodeName){ __patch(o, n); j++; continue; }
+    a.replaceChild(n, o); j++;
+  }
+  for (; j < an.length; j++) an[j].remove();
+}
+function __render(){ const v = __c.renderVals(); const t = document.createElement('div'); __tpl.content.childNodes.forEach(n => build(n, v, t)); __morph(__root, t); }
 window.addEventListener('DOMContentLoaded', () => {
   __tpl = document.getElementById('tpl'); __root = document.getElementById('root');
   __c = new Component(); const q = new URLSearchParams(location.search).get('s'); if (q) __c.state = JSON.parse(q);
